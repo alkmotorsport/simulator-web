@@ -33,12 +33,18 @@ def velocidad_sonido(temp_c):
 
 
 class _EcoPigpio:
+    # Ningun HC-SR04 da un eco tan corto (su minimo son ~2 cm, ~115 us): un
+    # pulso asi es el propio disparo del TRIG colado en un ECHO al aire.
+    MIN_US = 100
+
     def __init__(self, pi, trig, echo):
         import pigpio
         self.pigpio, self.pi, self.trig = pigpio, pi, trig
         pi.set_mode(trig, pigpio.OUTPUT)
         pi.set_mode(echo, pigpio.INPUT)
-        pi.set_pull_up_down(echo, pigpio.PUD_OFF)   # el sensor ya fija el nivel
+        # Con sensor, el ECHO lo fija el sensor; sin el (o sin alimentacion),
+        # el pull-down lo deja a 0 en vez de al aire captando el TRIG.
+        pi.set_pull_up_down(echo, pigpio.PUD_DOWN)
         pi.write(trig, 0)
         self.t_subida = None
         self.dt_us = None
@@ -48,8 +54,10 @@ class _EcoPigpio:
         if nivel == 1:
             self.t_subida = tick
         elif nivel == 0 and self.t_subida is not None:
-            self.dt_us = self.pigpio.tickDiff(self.t_subida, tick)
+            dt = self.pigpio.tickDiff(self.t_subida, tick)
             self.t_subida = None
+            if dt >= self.MIN_US:
+                self.dt_us = dt
 
     def medir_us(self, timeout_s):
         self.dt_us = None
