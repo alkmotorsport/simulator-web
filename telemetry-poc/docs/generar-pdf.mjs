@@ -3,6 +3,10 @@
 //   cd telemetry-poc/docs && npm i --no-save puppeteer-core@23 marked@12
 // Uso:  node docs/generar-pdf.mjs docs web/logo.jpg     (desde telemetry-poc)
 // En Linux/Windows, pon la ruta de Chrome en CHROME=...
+//
+// Imagenes: ![pie de foto](img/x.jpg) van dentro del PDF (las capturas
+// estan en docs/img). Varias seguidas en el mismo parrafo salen en fila;
+// con el titulo "ancho", ![pie](img/x.png "ancho"), ocupa todo el ancho.
 
 import puppeteer from 'puppeteer-core';
 import { marked } from 'marked';
@@ -29,7 +33,24 @@ const CSS = `
   th { background: #14283c; color: #fff; }
   tr { break-inside: avoid; }
   hr { border: 0; border-top: 1px solid #e1e5ea; margin: 14px 0; }
+  p:has(> .fig) { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: flex-start; break-inside: avoid; }
+  .fig { display: inline-block; width: 31%; text-align: center; break-inside: avoid; }
+  .fig.ancho { width: 100%; }
+  .fig.medio { width: 48%; }
+  .fig img { width: 100%; max-height: 105mm; object-fit: contain; object-position: top; border: 1px solid #e1e5ea; border-radius: 6px; }
+  .fig.ancho img { max-height: 90mm; }
+  .fig small { display: block; color: #5a6676; font-size: 8.5pt; line-height: 1.3; margin-top: 3px; }
 `;
+// imagenes dentro del PDF (data:) con su pie de foto
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
+marked.use({ renderer: {
+  image(href, title, text) {
+    const f = path.join(DOCS, href);
+    const src = fs.existsSync(f) ? `data:${MIME[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(f).toString('base64')}` : href;
+    if (!fs.existsSync(f)) console.warn('falta la imagen ' + href);
+    return `<span class="fig${title ? ' ' + title : ''}"><img src="${src}" alt=""><small>${text}</small></span>`;
+  },
+} });
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 for (const nombre of ['manual-usuario', 'manual-administrador']) {
   const md = fs.readFileSync(path.join(DOCS, nombre + '.md'), 'utf8');

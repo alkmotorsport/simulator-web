@@ -7,6 +7,8 @@ en vivo desde cualquier sitio, grabas sesiones y las consultas después.
 Este manual explica qué tienes que pedir al administrador, cómo activar tu
 cuenta y cómo usar la app.
 
+![En vivo: los datos de la moto en el móvil](img/vivo-general.jpg) ![Suspensión: recorrido y velocidad, a 40 lecturas por segundo](img/sesion-suspension.jpg) ![Círculo de G: el agarre usado en cada momento](img/sesion-diagrama-gg.jpg)
+
 ---
 
 ## 1. Qué necesitas pedir al administrador
@@ -68,6 +70,8 @@ La app es una página web que se puede instalar como una aplicación más:
 3. Deja marcado **Recordar en este dispositivo** si es tu móvil o tu
    ordenador. En un equipo compartido, desmárcalo y pulsa **Salir** al terminar.
 
+![Pulsa **Entrar** y escribe tu usuario y tu contraseña](img/entrar.jpg "medio")
+
 Al entrar verás **Tus sistemas de telemetría**: uno por cada moto a la que
 tienes acceso, con su estado:
 
@@ -85,6 +89,8 @@ Pulsa **En vivo** en tu sistema (tiene que estar «en línea»).
 - **Datos en vivo:** un bloque por sensor con las cifras («Ahora», máximos,
   medias…) y sus gráficas. Por internet llegan unas 4 actualizaciones por
   segundo; con mala cobertura, menos.
+![Cada sensor es un bloque: arriba las cifras, debajo las gráficas](img/vivo-bloque-imu.jpg "medio") ![Temperatura del disco por infrarrojos, en vivo](img/vivo-bloque-disco.jpg "medio")
+
 - **Ventana:** cuántos segundos se ven en las gráficas (5, 10, 30 o 60).
 - **Pausar:** congela las gráficas para mirarlas con calma (arrastra para
   ampliar un tramo). **Seguir** vuelve al vivo.
@@ -107,10 +113,14 @@ Pulsa **En vivo** en tu sistema (tiene que estar «en línea»).
     en la página RESUMEN (apartado 7).
   - **Moto:** la ficha de tu moto (apartado 8).
   - **Parámetros de la sesión:** los ajustes técnicos de cada sensor.
+
+![Configuración, con las pestañas cerradas](img/config-cerrada.jpg "medio") ![Pestaña **Sensores**: el tick activa o para cada sensor](img/config-sensores.jpg "medio")
 - **⛶ Pantalla completa** (junto a **⚙ Ajustes**): deja solo el logo, el
   título y los bloques de sensores (sin los botones de la cabecera), y pone el
   navegador a pantalla completa (en el iPhone, solo lo de la página).
   **✕ Salir de pantalla completa** (o Esc) lo devuelve todo.
+![**Pantalla completa**: solo los datos y el botón **Marcar vuelta** abajo a la derecha](img/pantalla-completa.jpg "medio") ![La pantalla y las luces de la moto, tal como se ven en ese momento](img/vivo-pantalla-luces.jpg "medio")
+
 - **Pantalla y luces de la moto:** salen como **bloques** más de la vista en
   vivo, con lo mismo que se ve en la moto en ese momento. Se mueven con **⠿**
   y se ocultan con su casilla, como los sensores.
@@ -125,11 +135,15 @@ de los sensores que están funcionando: velocidad, suspensión, inclinación,
 fuerzas G, temperaturas (bujía, aceite, disco), vuelta, deslizamiento entre
 ruedas, resumen y sistema.
 
+![Las páginas de la pantalla: logo, velocidad, suspensión, inclinación, fuerzas G, temperaturas, vuelta, deslizamiento, resumen y sistema](img/pantalla-paginas.png "ancho")
+
 - **Pulsación corta:** página siguiente. La pantalla **no cambia sola**: se
   queda en la que elijas.
 - **Pulsación larga** (mantén 1 segundo): **marca vuelta** (en la línea de
   meta). La página **VUELTA** enseña el tiempo de la vuelta y la diferencia
   con tu mejor vuelta.
+  A fondo no siempre da tiempo: alguien puede marcarla desde el paddock con
+  el móvil (ver **Marcar vuelta desde el móvil**, más abajo).
 - **Grabar sin el móvil: en la página SISTEMA, mantén 3 segundos.** Empieza a
   grabar («GRABANDO») o, si ya grababa, para y guarda («PARADA Y GUARDADA»). El
   pie de esa página lo recuerda («3S=GRABAR» / «3S=PARAR»). En SISTEMA la
@@ -150,6 +164,33 @@ ruedas, resumen y sistema.
 - **FUERZAS G:** el círculo de fricción con el punto actual y su rastro. La
   aceleración lateral sale de la inclinación (la caja mide casi 0 en curva,
   porque la moto se tumba).
+
+![VUELTA: tiempo y diferencia con la mejor](img/pantalla-vuelta.png) ![RESUMEN: 6 datos a la vez](img/pantalla-resumen.png) ![SISTEMA: sensores, IP y 3 s para grabar](img/pantalla-sistema.png)
+
+### Marcar vuelta desde el móvil (paddock)
+
+Si el piloto no puede soltar la mano para marcar la vuelta, **otra persona
+la marca desde el paddock** con la app, por internet (la moto con el móvil
+compartiendo datos, apartado 11):
+
+1. En **En vivo**, toca el botón verde **⚑ Marcar vuelta** cuando la moto
+   cruce la línea de meta. En **Pantalla completa** está abajo a la derecha,
+   bien grande.
+2. **Cuenta el momento del toque**, no cuando llega a la moto: da igual que
+   por datos móviles tarde un poco.
+3. Debajo del botón sale el resultado: **«vuelta 5»**. La pantalla de la moto
+   y sus luces avisan igual que con el botón del cuadro.
+
+![El botón **Marcar vuelta** y lo que ha contado](img/marcar-vuelta.jpg "medio")
+
+- **Sin cobertura un momento:** el toque se guarda en el móvil («1 toque sin
+  enviar · reintentando», en naranja) y se manda solo en cuanto vuelve la
+  conexión, con la hora del toque.
+- **Piloto y paddock a la vez:** si los dos marcan la misma pasada (menos de 5
+  segundos de diferencia), cuenta **una sola vuelta** («el piloto ya la había
+  marcado»).
+- El botón solo sale si el **pulsador de vuelta** está activo en **Sensores**
+  y has entrado con un usuario de ese sistema.
 
 ## 7. Luces y alertas
 
@@ -184,6 +225,8 @@ parpadeo lento, parpadeo rápido y destello.
 ### Cambiar las luces y las alertas
 
 En **En vivo**, abre la pestaña **Pantalla y luces**:
+
+![Pestaña **Pantalla y luces**: luces por página, alertas y página RESUMEN](img/config-luces.jpg "medio")
 
 - **Luces por página:** para cada página de la pantalla, el **dato**, el **modo**
   (barra o estado), el color **sin nivel** (normalmente apagadas) y los
@@ -227,6 +270,8 @@ marcha, límite de stoppie, inclinación máxima teórica…).
   faltan; lo que falte lo toma de la moto de ejemplo de la formación.
 - El **perímetro** se mide fácil: marca el suelo y la rueda, empuja la moto
   una vuelta de rueda y mide la distancia.
+
+![Pestaña **Moto**: todo es opcional](img/config-moto.jpg "medio")
 
 ## 9. Sesiones
 
@@ -274,6 +319,8 @@ Pulsa **Sesiones** en tu sistema.
   datos dudosos (caja movida, vibración, huecos). **Ver** lleva a ese momento
   en las gráficas y **Teoría en la formación** abre el capítulo. Si amplías
   otro tramo, pulsa **Analizar el tramo visible**.
+![Tramo ampliado: la barra de arriba mueve la ventana por la sesión](img/sesion-zoom.jpg) ![Acelerómetro: cifras y diagrama g-g](img/sesion-gg.jpg) ![**Analizar trazas**: qué pasa en el tramo, con la teoría](img/analizar.jpg)
+
 - **Editar** (solo en las de la nube): ponle un **nombre** (por ejemplo
   «Jarama · tanda 2») y una **descripción** (reglajes, condiciones de pista…).
   Se ven en la lista y como título al abrirla. Lo guarda tu sistema, así que
@@ -320,6 +367,8 @@ ningún cable ni ordenador**:
    en 2 minutos no lo encuentra (clave mal, punto de acceso apagado), vuelve
    a dar su wifi para repetirlo.
 
+![*Configuración → Wifi → Añadir una wifi*](img/config-wifi.jpg "medio")
+
 Desde entonces se conecta solo a ese punto de acceso cada vez que esté
 encendido: la app, el túnel y la subida a la nube van igual que en casa. Con
 una pulsación corta del botón se quita el aviso de wifi de la pantalla; la IP
@@ -361,3 +410,5 @@ de alta (apartado 2).
 | Las luces no se encienden | Activa la tira en la pestaña **Sensores**. En una página sin luces configuradas (o con el dato por debajo del primer nivel) es normal que estén apagadas. Pulsa **Probar** en la pestaña **Pantalla y luces** para comprobarlas |
 | La velocidad no cuadra con el velocímetro | Mide el perímetro de la rueda trasera y ponlo en la pestaña **Moto** |
 | La inclinación da valores imposibles | Pulsa **Calibrar** con la moto recta y quieta, y revisa que la caja vaya bien sujeta |
+| No sale el botón **Marcar vuelta** | Activa el **pulsador de vuelta** en la pestaña **Sensores** y entra con tu usuario |
+| **Marcar vuelta** dice «no contada: llega tarde…» | Ese toque llegó después de otra vuelta ya marcada (estuvo mucho rato sin conexión). No se cuenta para no desordenar las vueltas |
