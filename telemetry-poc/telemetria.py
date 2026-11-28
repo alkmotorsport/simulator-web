@@ -409,6 +409,11 @@ class Maestro:
                 raise ValueError("el servicio de wifi no esta en marcha")
             open(os.path.join(WIFI_RUN, "wifi-pedir"), "w").close()
             return {"ok": True}
+        elif p == ["vuelta"]:                   # desde la web (paddock): modulos/boton.py
+            boton = self.modulos.get("boton")
+            if boton is None or not boton.corriendo():
+                raise ValueError("el pulsador de vuelta no está en marcha (actívalo en Sensores)")
+            return boton.vuelta_web(float(cuerpo.get("hace_ms", 0)) / 1000, str(cuerpo.get("id") or "")[:40])
         elif p == ["grabar"]:
             if cuerpo.get("grabar"):
                 self.grabador.iniciar()

@@ -1025,6 +1025,7 @@
           const r = await piFetch('/api/vivo?c=' + id + '&n=400', {}, base);
           if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
           const j = await r.json();
+          anotarRTT(performance.now() - t0);
           if (c.cerrada) break;
           if (fallos && live.estado) onEstado(live.estado);   // quita el aviso de error
           fallos = 0;
@@ -1049,6 +1050,7 @@
     $('#connect').textContent = 'Conectar';
     $('#pause').disabled = true;
     $('#rec').disabled = true;
+    renderVuelta();
     pintarCfgTabs();
     $('#open-full').disabled = !live.lastSession;
     setStatus('Desconectado');
@@ -1089,6 +1091,7 @@
     setStatus((e.sim ? 'En vivo · SIMULADO' : 'En vivo') +
       (e.sesion ? ' · grabando ' + e.sesion.nombre + ' (' + Math.round(e.sesion.duracion_s) + ' s)' : ' · sin grabar'), 'ok');
     renderRec(e);
+    renderVuelta();
     renderPanel(e);
     renderOutputs();
     if (tab === 'live') showLive();     // en Sesiones no se toca la sesion abierta
@@ -1258,6 +1261,88 @@
     b.classList.toggle('ghost', !e.sesion);
     b.classList.toggle('danger', !!e.sesion);
   }
+
+  // ------------------------------------- marcar vuelta desde la web ---
+  // Alguien en el paddock toca cuando la moto cruza la meta. Cuenta el instante
+  // del toque: se manda cuanto hace (reloj del movil) mas lo que tarda en llegar
+  // (la mitad del menor ida y vuelta reciente), asi que da igual que por datos
+  // moviles y el tunel tarde. Sin conexion, el toque se guarda en este navegador
+  // y se manda al volver (cada uno con su id: si llega dos veces, cuenta una).
+  // La raspi junta las del piloto y las de la web: modulos/boton.py.
+
+  const rtts = [];
+  function anotarRTT(ms) { rtts.push(ms); if (rtts.length > 20) rtts.shift(); }
+  const latencia = () => (rtts.length ? Math.min(...rtts) / 2 : 30);
+  const PEND = 'tele-vueltas-pend';
+  const leerPend = () => { try { return JSON.parse(localStorage.getItem(PEND)) || []; } catch (e) { return []; } };
+  const guardarPend = l => { try { localStorage.setItem(PEND, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } };
+  let pendMem = leerPend(), enviando = false, reintento = null, ultimaVuelta = '';
+
+  function botonDisponible() {
+    const b = live.estado && live.estado.modulos.find(m => m.tipo === 'boton');
+    return !!(view.live && live.estado && live.control && b && b.corriendo);
+  }
+
+  function renderVuelta() {
+    const b = $('#vuelta');
+    const n = pendMem.filter(p => p.base === serverBase()).length;
+    b.hidden = !botonDisponible() && !n;
+    b.classList.toggle('pendiente', n > 0);
+    $('#vuelta-info').textContent = n ? n + (n === 1 ? ' toque sin enviar' : ' toques sin enviar') + ' · reintentando'
+      : ultimaVuelta;
+  }
+
+  async function enviarVueltas() {
+    if (enviando) return;
+    enviando = true;
+    clearTimeout(reintento);
+    try {
+      const base = serverBase();
+      for (const p of pendMem.filter(x => x.base === base)) {
+        let r;
+        try {
+          const t0 = performance.now();
+          r = await piFetch('/api/vuelta', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: p.id, hace_ms: Math.max(0, Date.now() - p.ms) + latencia() }),
+          }, base);
+          anotarRTT(performance.now() - t0);
+        } catch (e) {
+          reintento = setTimeout(enviarVueltas, 2000);     // sin conexion: se guarda y se reintenta
+          break;
+        }
+        const j = await r.json().catch(() => ({}));
+        if (r.status >= 500 || r.status === 401 || r.status === 404) {
+          reintento = setTimeout(enviarVueltas, 3000);
+          break;
+        }
+        pendMem = pendMem.filter(x => x.id !== p.id);
+        guardarPend(pendMem);
+        if (r.ok) {
+          ultimaVuelta = 'vuelta ' + j.vuelta + (j.nota ? ' · ' + j.nota : '');
+          setStatus('Vuelta ' + j.vuelta + (j.nota ? ' (' + j.nota + ')' : '') + ' marcada', 'ok');
+        } else {
+          ultimaVuelta = 'no contada: ' + (j.error || 'HTTP ' + r.status);
+          setStatus('Vuelta no contada: ' + (j.error || 'HTTP ' + r.status), 'err');
+        }
+      }
+    } finally {
+      enviando = false;
+      renderVuelta();
+    }
+  }
+
+  $('#vuelta').addEventListener('click', () => {
+    const b = $('#vuelta');
+    pendMem.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ms: Date.now(), base: serverBase() });
+    guardarPend(pendMem);
+    if (navigator.vibrate) navigator.vibrate(40);
+    b.classList.add('toque');
+    setTimeout(() => b.classList.remove('toque'), 150);
+    renderVuelta();
+    enviarVueltas();
+  });
+  if (pendMem.length) setTimeout(enviarVueltas, 3000);   // de antes de recargar la pagina
 
   $('#rec').addEventListener('click', () => {
     const grabando = !!(live.estado && live.estado.sesion);
