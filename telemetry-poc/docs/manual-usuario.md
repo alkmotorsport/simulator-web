@@ -157,8 +157,13 @@ ruedas, resumen y sistema.
   cuando el **LED verde de la raspi se apague**: así no se estropea la
   tarjeta. También se puede apagar **desde la web**, incluso desde el paddock
   por internet: el botón **⏻ Apagar raspi** (junto a Grabar y Pausar) hace lo mismo
-  (guarda la grabación si la hay). Para volver a encenderla hay que quitar y
-  dar la corriente.
+  (guarda la grabación si la hay).
+- **Interruptor de corriente.** Sirve para **encender**. Para apagar, usa
+  antes el botón **⏻ Apagar raspi** de la web (o el botón mantenido) y
+  corta con el interruptor **solo después**. Si cortas la corriente con el
+  sistema en marcha, la tarjeta SD se puede estropear y perder la sesión.
+  Si tras apagar no ves apagarse las luces o el LED verde, **espera un
+  minuto** antes de usar el interruptor: para entonces ya se ha apagado.
 - **Cabecera:** el nombre de la página y su número (por ejemplo `3/7`). Un
   **punto parpadeando** quiere decir que está **grabando**; un **«!»**, que
   hay una alerta grave reconocida que sigue activa (apartado 7).
