@@ -192,6 +192,7 @@ button.mode:disabled { opacity: .7; }
 .dot.idle { --c: var(--series-1); }
 .dot.manual { background: transparent; border: 2px solid var(--chart-axis); }
 button.danger { background: var(--status-err); border-color: var(--status-err); color: #fff; }
+button.apagar { color: var(--status-err); border-color: var(--status-err); }
 
 /* salidas del cuadro replicadas en la web */
 .outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 14px; }

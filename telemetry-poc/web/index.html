@@ -110,6 +110,7 @@
     </label>
     <button id="pause" class="ghost" disabled>Pausar</button>
     <button id="open-full" class="ghost" disabled>Abrir sesión grabada</button>
+    <button id="apagar" class="ghost apagar" hidden title="Apaga la raspi como manteniendo el botón 10 s (guarda antes la grabación)">⏻ Apagar raspi</button>
   </div>
   <p id="live-status" class="status">Desconectado</p>
 
@@ -154,7 +155,6 @@
       <button type="button" data-cfg="sensores" class="solo-vivo" aria-expanded="false">Sensores <span id="panel-sum" class="muted"></span></button>
       <button type="button" data-cfg="luces" class="solo-vivo" aria-expanded="false">Pantalla y luces</button>
       <button type="button" data-cfg="wifi" class="solo-vivo" aria-expanded="false">Wifi</button>
-      <button type="button" data-cfg="sistema" class="solo-vivo" aria-expanded="false">Apagar</button>
       <button type="button" data-cfg="moto" aria-expanded="false">Moto</button>
       <button type="button" data-cfg="params" aria-expanded="false">Parámetros de la sesión</button>
     </div>
@@ -176,12 +176,6 @@
         crea su propia wifi un rato: conéctate a ella con el móvil (nombre y clave en la pantalla de la moto) y se abre
         una página para elegir la red. Sin ninguna wifi conocida cerca, la crea sola al encender.</p>
       <div class="bar"><button id="wifi-propia" class="small">Añadir una wifi</button><span id="wifi-msg" class="msg"></span></div>
-    </div>
-    <div id="cfg-sistema" class="cfg-panel" hidden>
-      <p class="muted">Apaga la raspi igual que manteniendo el botón 10 s: si está grabando, primero guarda la grabación.
-        Cuando el LED verde de la raspi deje de parpadear ya puedes quitar la corriente. Para volver a encenderla hay
-        que quitar y dar la corriente: desde la web no se puede.</p>
-      <div class="bar"><button id="apagar" class="danger small" type="button">Apagar la raspi</button><span id="apagar-msg" class="msg"></span></div>
     </div>
     <div id="cfg-moto" class="cfg-panel" hidden><div id="moto-cfg"></div></div>
     <div id="cfg-params" class="cfg-panel" hidden><div id="meta-list"></div></div>

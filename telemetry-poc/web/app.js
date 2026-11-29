@@ -623,23 +623,6 @@
     }
   });
 
-  /** Pestana Apagar: apaga la raspi (como el boton mantenido). */
-  $('#apagar').addEventListener('click', async () => {
-    const grabando = !!(live.estado && live.estado.sesion);
-    if (!confirm((grabando ? 'Está grabando: se guardará la grabación y ' : 'Se ') +
-        'apagará la raspi. Para volver a encenderla habrá que quitar y dar la corriente. ¿Apagar?')) return;
-    const msg = $('#apagar-msg');
-    try {
-      const j = await api('/api/apagar', { confirmar: true });
-      msg.textContent = j.mensaje ? j.mensaje.charAt(0).toUpperCase() + j.mensaje.slice(1) + '.' : 'Apagando.';
-      msg.classList.remove('err');
-      $('#apagar').disabled = true;
-    } catch (e) {
-      msg.textContent = 'No se pudo: ' + e.message;
-      msg.classList.add('err');
-    }
-  });
-
   /** Ficha de la moto de lo que se ve: la del sistema en vivo o la de la sesion. */
   function motoActual() {
     if (view.live) return (live.estado && live.estado.moto) || null;
@@ -1067,6 +1050,7 @@
     $('#connect').textContent = 'Conectar';
     $('#pause').disabled = true;
     $('#rec').disabled = true;
+    $('#apagar').hidden = true;
     renderVuelta();
     pintarCfgTabs();
     $('#open-full').disabled = !live.lastSession;
@@ -1108,7 +1092,7 @@
     if (e.apagando) setStatus('La raspi se está apagando', 'err');
     else setStatus((e.sim ? 'En vivo · SIMULADO' : 'En vivo') +
       (e.sesion ? ' · grabando ' + e.sesion.nombre + ' (' + Math.round(e.sesion.duracion_s) + ' s)' : ' · sin grabar'), 'ok');
-    $('#apagar').disabled = !!e.apagando;
+
     renderRec(e);
     renderVuelta();
     renderPanel(e);
@@ -1279,7 +1263,25 @@
     b.textContent = e.sesion ? '■ Parar grabación' : '● Grabar';
     b.classList.toggle('ghost', !e.sesion);
     b.classList.toggle('danger', !!e.sesion);
+    const a = $('#apagar');
+    a.hidden = !live.control;
+    a.disabled = !!e.apagando;
   }
+
+  // Apagar la raspi desde la web: lo mismo que mantener el boton 10 s.
+  $('#apagar').addEventListener('click', async () => {
+    const grabando = !!(live.estado && live.estado.sesion);
+    if (!confirm((grabando ? 'Está grabando: se guardará la grabación y ' : 'Se ') +
+        'apagará la raspi. Quita la corriente cuando su LED verde se apague; ' +
+        'para volver a encenderla habrá que quitar y dar la corriente. ¿Apagar?')) return;
+    try {
+      const j = await api('/api/apagar', { confirmar: true });
+      $('#apagar').disabled = true;
+      setStatus(j.mensaje ? j.mensaje.charAt(0).toUpperCase() + j.mensaje.slice(1) : 'Apagando', 'err');
+    } catch (e) {
+      setStatus('No se pudo apagar: ' + e.message, 'err');
+    }
+  });
 
   // ------------------------------------- marcar vuelta desde la web ---
   // Alguien en el paddock toca cuando la moto cruza la meta. Cuenta el instante
