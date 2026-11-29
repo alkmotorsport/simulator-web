@@ -328,7 +328,7 @@ class Maestro:
                 print(f"\n{origen}: parando la grabacion")
                 self.grabador.parar()
                 time.sleep(1.5)
-            avisar("APAGANDO", ["DESCONECTA CUANDO", "EL LED VERDE DE LA", "RASPI SE APAGUE"])
+            avisar("APAGANDO", ["DESCONECTA CUANDO", "EL LED VERDE DEL", "SISTEMA SE APAGUE"])
             print(f"\n{origen}: apagando la raspi")
             time.sleep(2)
             if self.hw.sim or os.geteuid() != 0:

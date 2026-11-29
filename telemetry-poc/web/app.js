@@ -1089,7 +1089,7 @@
     if (e.sesion) live.lastSession = e.sesion.nombre;
     $('#open-full').disabled = !live.lastSession;
     $('#pause').disabled = false;
-    if (e.apagando) setStatus('La raspi se está apagando', 'err');
+    if (e.apagando) setStatus('El sistema se está apagando', 'err');
     else setStatus((e.sim ? 'En vivo · SIMULADO' : 'En vivo') +
       (e.sesion ? ' · grabando ' + e.sesion.nombre + ' (' + Math.round(e.sesion.duracion_s) + ' s)' : ' · sin grabar'), 'ok');
 
@@ -1272,8 +1272,8 @@
   $('#apagar').addEventListener('click', async () => {
     const grabando = !!(live.estado && live.estado.sesion);
     if (!confirm((grabando ? 'Está grabando: se guardará la grabación y ' : 'Se ') +
-        'apagará la raspi. Quita la corriente cuando su LED verde se apague; ' +
-        'para volver a encenderla habrá que quitar y dar la corriente. ¿Apagar?')) return;
+        'apagará el sistema. Corta la corriente cuando se apague su LED verde ' +
+        '(o espera un minuto); para volver a encenderlo, usa el interruptor. ¿Apagar?')) return;
     try {
       const j = await api('/api/apagar', { confirmar: true });
       $('#apagar').disabled = true;
