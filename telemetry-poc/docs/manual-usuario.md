@@ -155,7 +155,10 @@ ruedas, resumen y sistema.
   está grabando, para la grabación («ESPERE · GUARDANDO DATOS») y después
   apaga el sistema («APAGANDO»; las luces en ámbar). Quita la corriente
   cuando el **LED verde de la raspi se apague**: así no se estropea la
-  tarjeta.
+  tarjeta. También se puede apagar **desde la web**, incluso desde el paddock
+  por internet: **Configuración → Apagar → Apagar la raspi** hace lo mismo
+  (guarda la grabación si la hay). Para volver a encenderla hay que quitar y
+  dar la corriente.
 - **Cabecera:** el nombre de la página y su número (por ejemplo `3/7`). Un
   **punto parpadeando** quiere decir que está **grabando**; un **«!»**, que
   hay una alerta grave reconocida que sigue activa (apartado 7).

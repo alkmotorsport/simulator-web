@@ -623,6 +623,23 @@
     }
   });
 
+  /** Pestana Apagar: apaga la raspi (como el boton mantenido). */
+  $('#apagar').addEventListener('click', async () => {
+    const grabando = !!(live.estado && live.estado.sesion);
+    if (!confirm((grabando ? 'Está grabando: se guardará la grabación y ' : 'Se ') +
+        'apagará la raspi. Para volver a encenderla habrá que quitar y dar la corriente. ¿Apagar?')) return;
+    const msg = $('#apagar-msg');
+    try {
+      const j = await api('/api/apagar', { confirmar: true });
+      msg.textContent = j.mensaje ? j.mensaje.charAt(0).toUpperCase() + j.mensaje.slice(1) + '.' : 'Apagando.';
+      msg.classList.remove('err');
+      $('#apagar').disabled = true;
+    } catch (e) {
+      msg.textContent = 'No se pudo: ' + e.message;
+      msg.classList.add('err');
+    }
+  });
+
   /** Ficha de la moto de lo que se ve: la del sistema en vivo o la de la sesion. */
   function motoActual() {
     if (view.live) return (live.estado && live.estado.moto) || null;
@@ -1088,8 +1105,10 @@
     if (e.sesion) live.lastSession = e.sesion.nombre;
     $('#open-full').disabled = !live.lastSession;
     $('#pause').disabled = false;
-    setStatus((e.sim ? 'En vivo · SIMULADO' : 'En vivo') +
+    if (e.apagando) setStatus('La raspi se está apagando', 'err');
+    else setStatus((e.sim ? 'En vivo · SIMULADO' : 'En vivo') +
       (e.sesion ? ' · grabando ' + e.sesion.nombre + ' (' + Math.round(e.sesion.duracion_s) + ' s)' : ' · sin grabar'), 'ok');
+    $('#apagar').disabled = !!e.apagando;
     renderRec(e);
     renderVuelta();
     renderPanel(e);

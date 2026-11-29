@@ -311,23 +311,25 @@ class Maestro:
             pantalla.aviso_temporal(*aviso)
         self.publicar_estado()
 
-    def apagar(self):
-        """Boton mantenido: cierra la grabacion y apaga la raspi (se puede quitar
-        la corriente sin estropear la tarjeta). Al parar, systemd sube la sesion."""
+    def apagar(self, origen="Boton mantenido"):
+        """Boton mantenido (o la web): cierra la grabacion y apaga la raspi (se
+        puede quitar la corriente sin estropear la tarjeta). Al parar, systemd
+        sube la sesion."""
         if getattr(self, "_apagando", False):
             return
         self._apagando = True
+        self.publicar_estado()
 
         def hilo():
             pantalla = self.modulos.get("pantalla")
             avisar = (lambda *a: pantalla.avisar(*a)) if pantalla is not None else (lambda *a: None)
             if self.grabador.activa():
                 avisar("ESPERE", ["GUARDANDO DATOS", "DE LA GRABACION"])
-                print("\nBoton mantenido: parando la grabacion")
+                print(f"\n{origen}: parando la grabacion")
                 self.grabador.parar()
                 time.sleep(1.5)
             avisar("APAGANDO", ["DESCONECTA CUANDO", "EL LED VERDE DE LA", "RASPI SE APAGUE"])
-            print("\nBoton mantenido: apagando la raspi")
+            print(f"\n{origen}: apagando la raspi")
             time.sleep(2)
             if self.hw.sim or os.geteuid() != 0:
                 print("(simulado o sin root: no se apaga)")
@@ -414,6 +416,13 @@ class Maestro:
             if boton is None or not boton.corriendo():
                 raise ValueError("el pulsador de vuelta no está en marcha (actívalo en Sensores)")
             return boton.vuelta_web(float(cuerpo.get("hace_ms", 0)) / 1000, str(cuerpo.get("id") or "")[:40])
+        elif p == ["apagar"]:                   # desde la web: como el boton mantenido
+            if cuerpo.get("confirmar") is not True:
+                raise ValueError("falta confirmar el apagado")
+            grabando = self.grabador.activa()
+            self.apagar("Apagado desde la web")
+            return {"ok": True, "mensaje": ("guardando la grabación y apagando" if grabando
+                                            else "apagando") + ": desconecta cuando el LED verde se apague"}
         elif p == ["grabar"]:
             if cuerpo.get("grabar"):
                 self.grabador.iniciar()
@@ -485,6 +494,7 @@ class Maestro:
         s = self.grabador.sesion
         return {
             "sim": self.hw.sim, "t": round(self.reloj(), 2), "modulos": mods,
+            "apagando": bool(getattr(self, "_apagando", False)),
             "moto": self.cfg.get("moto") or {},
             "sesion": None if s is None else {
                 "nombre": s["nombre"], "inicio": s["inicio"],

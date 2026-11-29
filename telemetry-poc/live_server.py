@@ -24,6 +24,7 @@ Servidor web + tiempo real para la telemetria. Solo libreria estandar.
                     moto {"moto"} (ficha de la moto: modulos/moto.py; va en /api/estado),
                     detectar, auto, grabar {"grabar": true|false},
                     vuelta {"hace_ms", "id"} (vuelta marcada desde la web: modulos/boton.py),
+                    apagar {"confirmar": true} (guarda la grabacion y apaga la raspi),
                     alta/consultar {"inv"}, alta {"inv", "secreto", "password"}
                     (alta de un usuario invitado: ver sincro.py)
 
